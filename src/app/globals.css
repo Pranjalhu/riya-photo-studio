@@ -141,7 +141,7 @@ svg.ic{width:1em;height:1em;display:inline-block;flex:none;vertical-align:-.125e
 .rp .opill{position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--grad);font-size:12px;font-weight:700;letter-spacing:1px;padding:5px 14px;border-radius:0 0 14px 14px;animation:rp-pulse 1.6s ease-in-out infinite}
 .rp .okick{margin-top:12px;font-size:15px;font-weight:600;letter-spacing:.5px;color:var(--mu);text-transform:uppercase}
 .rp .oprice{display:flex;align-items:baseline;justify-content:center;gap:10px;line-height:1}
-.rp .oprice b{font-family:var(--serif);font-size:84px;font-weight:700;background:linear-gradient(100deg,var(--pe),#fff 45%,var(--ro));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 22px color-mix(in srgb,var(--ro) 55%,transparent))}
+.rp .oprice b{font-family:var(--serif);font-size:84px;font-weight:700;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1;padding-bottom:4px;background:linear-gradient(170deg,#fff 20%,#ffd1dc 55%,var(--pe));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 22px color-mix(in srgb,var(--ro) 55%,transparent))}
 .rp .oprice em{font-family:var(--serif);font-style:italic;font-size:28px;color:var(--pe)}
 .rp .otext{margin-top:8px;font-size:13.5px;color:var(--mu)}
 .rp .offer:active{transform:scale(.98)}
