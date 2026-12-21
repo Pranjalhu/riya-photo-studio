@@ -133,3 +133,19 @@
 svg.ic{width:1em;height:1em;display:inline-block;flex:none;vertical-align:-.125em}
 .adm-live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2ee66b;animation:adm-pl 1.6s infinite}
 @keyframes adm-pl{0%{box-shadow:0 0 0 0 rgba(46,230,107,.7)}70%{box-shadow:0 0 0 9px rgba(46,230,107,0)}100%{box-shadow:0 0 0 0 rgba(46,230,107,0)}}
+
+/* ₹ offer box */
+.rp .offer{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;margin:18px auto 22px;max-width:440px;padding:22px 18px 18px;border-radius:26px;text-align:center;color:#fff;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(120deg,var(--li),var(--ro),var(--pe),var(--li)) border-box;border:2px solid transparent;background-size:100% 100%,300% 300%;animation:rp-fu .7s var(--d) both,rp-border 6s linear infinite,rp-glow 3s 1.4s ease-in-out infinite;overflow:hidden}
+.rp .offer:before{content:'';position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--ro) 28%,transparent),transparent 70%);pointer-events:none}
+.rp .offer>*{position:relative}
+.rp .opill{position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--grad);font-size:12px;font-weight:700;letter-spacing:1px;padding:5px 14px;border-radius:0 0 14px 14px;animation:rp-pulse 1.6s ease-in-out infinite}
+.rp .okick{margin-top:12px;font-size:15px;font-weight:600;letter-spacing:.5px;color:var(--mu);text-transform:uppercase}
+.rp .oprice{display:flex;align-items:baseline;justify-content:center;gap:10px;line-height:1}
+.rp .oprice b{font-family:var(--serif);font-size:84px;font-weight:700;background:linear-gradient(100deg,var(--pe),#fff 45%,var(--ro));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 22px color-mix(in srgb,var(--ro) 55%,transparent))}
+.rp .oprice em{font-family:var(--serif);font-style:italic;font-size:28px;color:var(--pe)}
+.rp .otext{margin-top:8px;font-size:13.5px;color:var(--mu)}
+.rp .offer:active{transform:scale(.98)}
+@keyframes rp-border{to{background-position:0 0,300% 0}}
+@keyframes rp-pulse{0%,100%{opacity:1}50%{opacity:.75}}
+@media(max-width:360px){.rp .oprice b{font-size:70px}.rp .oprice em{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.rp .offer,.rp .opill{animation:none}}

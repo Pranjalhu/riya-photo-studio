@@ -184,6 +184,14 @@ export default function AdminApp() {
 
         {tab === 'text' && (
           <>
+            <Card title="₹ Offer box (sabse upar, bada price)">
+              <Toggle label="Dikhao" value={s.offer.enabled} onChange={(v) => up((d) => { d.offer.enabled = v; })} />
+              <Text label="Chhota badge (jaise 🔥 OFFER)" value={s.offer.pill} onChange={(v) => up((d) => { d.offer.pill = v; })} />
+              <Text label="Price se pehle ki line" value={s.offer.kicker} onChange={(v) => up((d) => { d.offer.kicker = v; })} />
+              <Text label="Bada price (jaise ₹9)" value={s.offer.price} onChange={(v) => up((d) => { d.offer.price = v; })} />
+              <Text label="Price ke baad (jaise se shuru)" value={s.offer.suffix} onChange={(v) => up((d) => { d.offer.suffix = v; })} />
+              <Text label="Neeche ki line" value={s.offer.text} onChange={(v) => up((d) => { d.offer.text = v; })} />
+            </Card>
             <Card title="Intro text (albums ke neeche)">
               <Toggle label="Dikhao" value={s.hero.enabled} onChange={(v) => up((d) => { d.hero.enabled = v; })} />
               <Text label="Badge" value={s.hero.badge} onChange={(v) => up((d) => { d.hero.badge = v; })} />

@@ -83,6 +83,14 @@ export default function Page() {
               <h1 aria-label={s.brand.name}>{s.brand.wordmark || s.brand.name}</h1>
               {s.brand.tagline && <p>{s.brand.tagline}</p>}
             </div>
+            {s.offer.enabled && s.offer.price && (
+              <a className="offer fu" href="/go/buy" rel="nofollow noopener" style={d(0.08)} aria-label={`${s.offer.kicker} ${s.offer.price} ${s.offer.suffix}`}>
+                {s.offer.pill && <span className="opill">{s.offer.pill}</span>}
+                {s.offer.kicker && <span className="okick">{s.offer.kicker}</span>}
+                <span className="oprice"><b>{s.offer.price}</b>{s.offer.suffix && <em>{s.offer.suffix}</em>}</span>
+                {s.offer.text && <span className="otext">{s.offer.text}</span>}
+              </a>
+            )}
             {s.proof.enabled && (s.proof.rating || s.proof.text) && (
               <div className="proof fu" style={d(0.1)}>
                 {avatars.length > 0 && <span className="avs" aria-hidden="true">{avatars.map((a, i) => <img key={i} src={smallUrl(a)} alt="" loading="lazy" decoding="async" />)}</span>}

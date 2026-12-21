@@ -45,6 +45,14 @@ export const DEFAULTS: Settings = {
       { id: 'latest', title: 'Latest Albums', category: 'Latest', badge: '', text: 'Naye shoot ke photos aur clips. Lifetime access.', url: DEMO, images: [U('photo-1519689680058-324335c77eba'), U('photo-1511895426328-dc8714191300', 500), U('photo-1542038784456-1ea8e935640e', 500)] },
     ],
   },
+  offer: {
+    enabled: true,
+    pill: '🔥 OFFER',
+    kicker: 'Saare plans sirf',
+    price: '₹9',
+    suffix: 'se shuru',
+    text: 'Lifetime access • Ek baar payment • Telegram par album turant',
+  },
   hero: {
     enabled: true,
     badge: '✨ PHOTOS & CLIPS',
@@ -70,7 +78,7 @@ export const DEFAULTS: Settings = {
     privacy: 'Hum aapka Telegram username sirf album dene aur support ke liye use karte hain. Aapka data kisi ko bechte ya share nahi karte.',
     terms: 'Album kharidne par aap uske photos aur clips apni reels aur social media posts mein use kar sakte hain. Clips ko dobara bechna ya unka album bana kar aage bechna allowed nahi hai.',
     refund: 'Ye digital product hai, isliye album milne ke baad refund nahi hota. Agar payment ke baad album nahi mila, to Telegram par support ko message karein: hum album bhej denge ya poora refund karenge.',
-    supportUrl: '',
+    supportUrl: BOT,
     disclaimer: 'This site is not a part of the Meta™ website or Meta Platforms, Inc. Additionally, this site is NOT endorsed by Meta™ in any way.',
   },
 };

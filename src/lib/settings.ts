@@ -25,7 +25,7 @@ function uniq(ids: string[]) {
 
 export function normalize(input: unknown): Settings {
   const s = obj(input), D = DEFAULTS;
-  const th = obj(s.theme), br = obj(s.brand), pr = obj(s.proof), tp = obj(s.top), co = obj(s.collages), he = obj(s.hero), sv = obj(s.services), bc = obj(s.bottomCta), ft = obj(s.footer);
+  const th = obj(s.theme), br = obj(s.brand), pr = obj(s.proof), tp = obj(s.top), co = obj(s.collages), he = obj(s.hero), of = obj(s.offer), sv = obj(s.services), bc = obj(s.bottomCta), ft = obj(s.footer);
   const buttons: Btn[] = (Array.isArray(s.buttons) ? s.buttons : D.buttons).slice(0, 12).map((b0) => {
     const b = obj(b0);
     return { id: id(b.id), enabled: bool(b.enabled, true), label: str(b.label, 'Button', 60), url: str(b.url, '', 1000).trim(), icon: icon(b.icon, 'fas fa-link'), style: b.style === 'rose' || b.style === 'lilac' ? b.style : 'glass' };
@@ -65,12 +65,13 @@ export function normalize(input: unknown): Settings {
     top: { enabled: bool(tp.enabled, true), photos: (Array.isArray(tp.photos) ? tp.photos : D.top.photos).slice(0, 3).map((p) => str(p, '', 1000)).filter(Boolean), label: str(tp.label, D.top.label, 40) },
     buttons,
     collages: { enabled: bool(co.enabled, true), showStories: bool(co.showStories, false), title: str(co.title, D.collages.title, 60), titleEm: str(co.titleEm, D.collages.titleEm, 40), countLabel: str(co.countLabel, D.collages.countLabel, 30), linkLabel: ((l) => (!l.trim() || /^(view demo|buy on telegram)$/i.test(l.trim()) ? D.collages.linkLabel : l))(str(co.linkLabel, D.collages.linkLabel, 30)), items },
+    offer: { enabled: bool(of.enabled, true), pill: str(of.pill, D.offer.pill, 30), kicker: str(of.kicker, D.offer.kicker, 40), price: str(of.price, D.offer.price, 12), suffix: str(of.suffix, D.offer.suffix, 30), text: str(of.text, D.offer.text, 160) },
     hero: { enabled: bool(he.enabled, true), badge: str(he.badge, D.hero.badge, 60), title: str(he.title, D.hero.title, 120), highlight: str(he.highlight, D.hero.highlight, 80), text: str(he.text, D.hero.text, 400) },
     services: { enabled: bool(sv.enabled, true), title: str(sv.title, D.services.title, 80), subtitle: str(sv.subtitle, D.services.subtitle, 200), items: services },
     bottomCta: { enabled: bool(bc.enabled, true), title: str(bc.title, D.bottomCta.title, 120), text: str(bc.text, D.bottomCta.text, 300) },
     footer: {
       address: str(ft.address, D.footer.address, 200), phone: str(ft.phone, D.footer.phone, 30), privacy: str(ft.privacy, D.footer.privacy, 2000),
-      terms: str(ft.terms, D.footer.terms, 2000), refund: str(ft.refund, D.footer.refund, 2000), supportUrl: str(ft.supportUrl, D.footer.supportUrl, 1000), disclaimer: str(ft.disclaimer, D.footer.disclaimer, 400),
+      terms: str(ft.terms, D.footer.terms, 2000), refund: str(ft.refund, D.footer.refund, 2000), supportUrl: str(ft.supportUrl, '', 1000).trim() || D.footer.supportUrl, disclaimer: str(ft.disclaimer, D.footer.disclaimer, 400),
     },
   };
 }

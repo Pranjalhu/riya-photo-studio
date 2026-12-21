@@ -9,6 +9,7 @@ export interface Settings {
   top: { enabled: boolean; photos: string[]; label: string };
   buttons: Btn[];
   collages: { enabled: boolean; showStories: boolean; title: string; titleEm: string; countLabel: string; linkLabel: string; items: Album[] };
+  offer: { enabled: boolean; pill: string; kicker: string; price: string; suffix: string; text: string };
   hero: { enabled: boolean; badge: string; title: string; highlight: string; text: string };
   services: { enabled: boolean; title: string; subtitle: string; items: Service[] };
   bottomCta: { enabled: boolean; title: string; text: string };
