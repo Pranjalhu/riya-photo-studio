@@ -31,11 +31,19 @@ export function normalize(input: unknown): Settings {
     return { id: id(b.id), enabled: bool(b.enabled, true), label: str(b.label, 'Button', 60), url: str(b.url, '', 1000).trim(), icon: icon(b.icon, 'fas fa-link'), style: b.style === 'rose' || b.style === 'lilac' ? b.style : 'glass' };
   });
   uniq(buttons.map((b) => b.id)).forEach((v, i) => (buttons[i].id = v));
+  // Always keep a "Free Demo" button right after the first button (hide it from admin with "Page par dikhao" if needed)
+  if (!buttons.some((b) => b.id === 'demo')) {
+    const demo = D.buttons.find((b) => b.id === 'demo');
+    if (demo) buttons.splice(Math.min(1, buttons.length), 0, { ...demo });
+  }
   const items: Album[] = (Array.isArray(co.items) ? co.items : D.collages.items).slice(0, 30).map((a0) => {
     const a = obj(a0);
     return { id: id(a.id, 12), title: str(a.title, '', 120), category: str(a.category, '', 20), badge: str(a.badge, '', 40), text: str(a.text, '', 300), url: str(a.url, '', 1000).trim(), images: arr(a.images).slice(0, 3).map((x) => str(x, '', 1000)) };
   });
   uniq(items.map((a) => a.id)).forEach((v, i) => (items[i].id = v));
+  // An album without a link opens the free demo, so every card is always clickable
+  const demoUrl = D.buttons.find((b) => b.id === 'demo')?.url || '';
+  items.forEach((a) => { if (!a.url) a.url = demoUrl; });
   const services: Service[] = (Array.isArray(sv.items) ? sv.items : D.services.items).slice(0, 12).map((x0) => {
     const x = obj(x0);
     return { icon: icon(x.icon, 'fas fa-star'), title: str(x.title, '', 80), text: str(x.text, '', 300) };
@@ -56,7 +64,7 @@ export function normalize(input: unknown): Settings {
     },
     top: { enabled: bool(tp.enabled, true), photos: (Array.isArray(tp.photos) ? tp.photos : D.top.photos).slice(0, 3).map((p) => str(p, '', 1000)).filter(Boolean), label: str(tp.label, D.top.label, 40) },
     buttons,
-    collages: { enabled: bool(co.enabled, true), showStories: bool(co.showStories, false), title: str(co.title, D.collages.title, 60), titleEm: str(co.titleEm, D.collages.titleEm, 40), countLabel: str(co.countLabel, D.collages.countLabel, 30), linkLabel: str(co.linkLabel, D.collages.linkLabel, 30), items },
+    collages: { enabled: bool(co.enabled, true), showStories: bool(co.showStories, false), title: str(co.title, D.collages.title, 60), titleEm: str(co.titleEm, D.collages.titleEm, 40), countLabel: str(co.countLabel, D.collages.countLabel, 30), linkLabel: ((l) => (!l.trim() || /^(view demo|buy on telegram)$/i.test(l.trim()) ? D.collages.linkLabel : l))(str(co.linkLabel, D.collages.linkLabel, 30)), items },
     hero: { enabled: bool(he.enabled, true), badge: str(he.badge, D.hero.badge, 60), title: str(he.title, D.hero.title, 120), highlight: str(he.highlight, D.hero.highlight, 80), text: str(he.text, D.hero.text, 400) },
     services: { enabled: bool(sv.enabled, true), title: str(sv.title, D.services.title, 80), subtitle: str(sv.subtitle, D.services.subtitle, 200), items: services },
     bottomCta: { enabled: bool(bc.enabled, true), title: str(bc.title, D.bottomCta.title, 120), text: str(bc.text, D.bottomCta.text, 300) },

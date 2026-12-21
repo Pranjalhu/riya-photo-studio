@@ -132,7 +132,7 @@ export default function Page() {
                     </div>
                     <div className="afoot">
                       <div className="at"><b>{c.title}</b>{c.text && <small>{c.text}</small>}</div>
-                      {href && <span className="go">{s.collages.linkLabel}</span>}
+                      {href && <span className="go"><i><Icon name="fas fa-gift" /></i><span>{s.collages.linkLabel}</span><em aria-hidden="true">→</em></span>}
                     </div>
                   </>
                 );
