@@ -1,5 +1,7 @@
 import type { Settings } from './types';
 
+const BOT = 'https://t.me/Premium_members_ship_bot';
+const DEMO = 'https://t.me/Premium_members_ship_bot?start=demo';
 const U = (id: string, w = 600) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
 
 // Default content — everything can be changed from the admin panel.
@@ -26,7 +28,9 @@ export const DEFAULTS: Settings = {
     label: '📸 Photo & Clip Albums',
   },
   buttons: [
-    { id: 'buy', enabled: true, label: 'Telegram par kharidein', url: '', icon: 'fab fa-telegram', style: 'rose' },
+    { id: 'buy', enabled: true, label: 'Telegram par kharidein', url: BOT, icon: 'fab fa-telegram', style: 'rose' },
+    { id: 'demo', enabled: true, label: '🎁 Free Demos dekhein', url: DEMO, icon: 'fas fa-gift', style: 'lilac' },
+    { id: 'albums', enabled: true, label: '📸 Saare Albums dekhein', url: BOT, icon: 'fas fa-camera-retro', style: 'glass' },
   ],
   collages: {
     enabled: true,
@@ -34,11 +38,11 @@ export const DEFAULTS: Settings = {
     title: 'Our',
     titleEm: 'albums',
     countLabel: 'albums',
-    linkLabel: 'Buy on Telegram',
+    linkLabel: 'Free Demo',
     items: [
-      { id: 'instagram', title: 'Instagram Albums', category: 'Instagram', badge: '', text: 'Photos + short clips, Instagram reels edit karne ke liye. Lifetime access.', url: '', images: [U('photo-1606800052052-a08af7148866'), U('photo-1537633552985-df8429e8048b', 500), U('photo-1520854221256-17451cc331bf', 500)] },
-      { id: 'viral', title: 'Viral Albums', category: 'Viral', badge: '', text: 'Trending style ke photos aur clips, apni reels ke liye. Lifetime access.', url: '', images: [U('photo-1511285560929-80b456fea0bc'), U('photo-1519741497674-611481863552', 500), U('photo-1583939003579-730e3918a45a', 500)] },
-      { id: 'latest', title: 'Latest Albums', category: 'Latest', badge: '', text: 'Naye shoot ke photos aur clips. Lifetime access.', url: '', images: [U('photo-1519689680058-324335c77eba'), U('photo-1511895426328-dc8714191300', 500), U('photo-1542038784456-1ea8e935640e', 500)] },
+      { id: 'instagram', title: 'Instagram Albums', category: 'Instagram', badge: '', text: 'Photos + short clips, Instagram reels edit karne ke liye. Lifetime access.', url: DEMO, images: [U('photo-1606800052052-a08af7148866'), U('photo-1537633552985-df8429e8048b', 500), U('photo-1520854221256-17451cc331bf', 500)] },
+      { id: 'viral', title: 'Viral Albums', category: 'Viral', badge: '', text: 'Trending style ke photos aur clips, apni reels ke liye. Lifetime access.', url: DEMO, images: [U('photo-1511285560929-80b456fea0bc'), U('photo-1519741497674-611481863552', 500), U('photo-1583939003579-730e3918a45a', 500)] },
+      { id: 'latest', title: 'Latest Albums', category: 'Latest', badge: '', text: 'Naye shoot ke photos aur clips. Lifetime access.', url: DEMO, images: [U('photo-1519689680058-324335c77eba'), U('photo-1511895426328-dc8714191300', 500), U('photo-1542038784456-1ea8e935640e', 500)] },
     ],
   },
   hero: {
