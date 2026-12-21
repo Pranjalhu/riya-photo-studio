@@ -62,7 +62,7 @@ export function normalize(input: unknown): Settings {
     bottomCta: { enabled: bool(bc.enabled, true), title: str(bc.title, D.bottomCta.title, 120), text: str(bc.text, D.bottomCta.text, 300) },
     footer: {
       address: str(ft.address, D.footer.address, 200), phone: str(ft.phone, D.footer.phone, 30), privacy: str(ft.privacy, D.footer.privacy, 2000),
-      terms: str(ft.terms, D.footer.terms, 2000), supportUrl: str(ft.supportUrl, D.footer.supportUrl, 1000), disclaimer: str(ft.disclaimer, D.footer.disclaimer, 400),
+      terms: str(ft.terms, D.footer.terms, 2000), refund: str(ft.refund, D.footer.refund, 2000), supportUrl: str(ft.supportUrl, D.footer.supportUrl, 1000), disclaimer: str(ft.disclaimer, D.footer.disclaimer, 400),
     },
   };
 }

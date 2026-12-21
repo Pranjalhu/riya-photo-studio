@@ -12,7 +12,7 @@ export interface Settings {
   hero: { enabled: boolean; badge: string; title: string; highlight: string; text: string };
   services: { enabled: boolean; title: string; subtitle: string; items: Service[] };
   bottomCta: { enabled: boolean; title: string; text: string };
-  footer: { address: string; phone: string; privacy: string; terms: string; supportUrl: string; disclaimer: string };
+  footer: { address: string; phone: string; privacy: string; terms: string; refund: string; supportUrl: string; disclaimer: string };
 }
 export interface DayStats { views: number; unique: number; clicks: Record<string, number> }
 export interface Bucket { t: number; v: number; c: Record<string, number>; p: number }

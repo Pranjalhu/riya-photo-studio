@@ -224,6 +224,7 @@ export default function AdminApp() {
             <UrlField label="Contact Support link" value={s.footer.supportUrl} onChange={(v) => up((d) => { d.footer.supportUrl = v; })} />
             <Text label="Privacy Policy" area value={s.footer.privacy} onChange={(v) => up((d) => { d.footer.privacy = v; })} />
             <Text label="Terms of Service" area value={s.footer.terms} onChange={(v) => up((d) => { d.footer.terms = v; })} />
+            <Text label="Refund Policy" area value={s.footer.refund} onChange={(v) => up((d) => { d.footer.refund = v; })} />
             <Text label="Disclaimer (Meta ads ke liye)" area value={s.footer.disclaimer} onChange={(v) => up((d) => { d.footer.disclaimer = v; })} />
           </Card>
         )}

@@ -168,10 +168,11 @@ export default function Page() {
       </main>
       <footer id="contact">
         <p className="fname">{s.brand.name}</p>
-        <p>{f.address}{f.phone && <> | <a href={`tel:${f.phone.replace(/[^+\d]/g, '')}`}>{f.phone}</a></>}</p>
+        {(f.address || f.phone) && <p>{f.address}{f.address && f.phone && ' | '}{f.phone && <a href={`tel:${f.phone.replace(/[^+\d]/g, '')}`}>{f.phone}</a>}</p>}
         <div className="fl">
           {f.privacy && <details><summary>Privacy Policy</summary><p>{f.privacy}</p></details>}
           {f.terms && <details><summary>Terms of Service</summary><p>{f.terms}</p></details>}
+          {f.refund && <details><summary>Refund Policy</summary><p>{f.refund}</p></details>}
           {safeUrl(f.supportUrl) !== '#' && <a href={safeUrl(f.supportUrl)} rel="nofollow noopener">Contact Support</a>}
         </div>
         <p>&copy; {new Date().getFullYear()} {s.brand.name}. All Rights Reserved.</p>
