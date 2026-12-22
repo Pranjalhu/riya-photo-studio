@@ -176,3 +176,23 @@ svg.ic{width:1em;height:1em;display:inline-block;flex:none;vertical-align:-.125e
 html.rp-nudge .rp>header,html.rp-nudge .rp>main{animation:rp-nudge 1.6s cubic-bezier(.3,.7,.3,1) 2}
 @keyframes rp-nudge{0%,100%{transform:translateY(0)}35%{transform:translateY(-44px)}55%{transform:translateY(-36px)}}
 @media(max-width:360px){.rp .brand.bar h1{font-size:21px}.rp .oprice b{font-size:56px}}
+
+/* Join-Now style pill buttons (white icon circle + two-line text) */
+.rp .jn{position:relative;overflow:hidden;display:grid;text-align:left;grid-template-columns:52px 1fr;column-gap:14px;align-items:center;min-height:68px;padding:8px 18px 8px 8px;border-radius:40px;color:#fff;text-decoration:none;animation:rp-fu .7s var(--d) both;transition:transform .15s}
+.rp .jn:active{transform:scale(.98)}
+.rp .jn b{grid-row:1 / span 2;width:52px;height:52px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 12px rgba(0,0,0,.22)}
+.rp .jn span{font-size:19.5px;font-weight:600;line-height:1.15;align-self:end}
+.rp .jn em{font-style:normal;font-size:12.5px;font-weight:500;opacity:.93;align-self:start;margin-top:1px}
+.rp .jn b{grid-column:1}
+.rp .jn span,.rp .jn em{grid-column:2;text-align:left}
+.rp .jn.solo span{grid-row:1 / span 2;align-self:center}
+.rp .jn:after{content:'';position:absolute;top:0;left:-60%;width:35%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:rp-shine 4.5s 1.4s infinite;pointer-events:none}
+.rp .jn.jtg{background:linear-gradient(90deg,#ff8a3d,#ff4f7b);box-shadow:0 12px 28px rgba(255,79,123,.45)}
+.rp .jn.jtg b{color:#ff5a6e}
+.rp .jn.jdemo{background:linear-gradient(90deg,#b06cff,#ff5fa2);box-shadow:0 12px 28px rgba(176,108,255,.4)}
+.rp .jn.jdemo b{color:#b06cff}
+.rp .jn.rose{background:var(--grad)}.rp .jn.lilac{background:linear-gradient(90deg,var(--li),var(--ro))}.rp .jn.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22)}
+.rp .jn.rose b,.rp .jn.lilac b,.rp .jn.glass b{color:var(--ro)}
+.rp .jn.nofu{animation:none}
+.rp .btns{gap:14px}
+@media(prefers-reduced-motion:reduce){.rp .jn:after{animation:none;display:none}}

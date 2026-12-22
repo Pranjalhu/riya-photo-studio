@@ -34,12 +34,19 @@ const d = (n: number) => ({ '--d': `${n}s` }) as CSSProperties;
 function Buttons({ list, still }: { list: Btn[]; still?: boolean }) {
   return (
     <div className="btns">
-      {list.filter((b) => b.enabled && b.id !== 'albums').map((b, i) => (
-        <a key={b.id} className={`xb ${b.style}${still ? ' nofu' : ''}`} href={`/go/${encodeURIComponent(b.id)}`} rel="nofollow noopener" style={d(0.45 + i * 0.08)}>
-          <span>{b.label}</span>
-          {b.icon && <i><Icon name={b.icon} /></i>}
-        </a>
-      ))}
+      {list.filter((b) => b.enabled && b.id !== 'albums').map((b, i) => {
+        const tg = b.icon === 'fab fa-telegram';
+        const demo = !tg && b.id === 'demo';
+        const title = tg ? 'Join Now' : demo ? 'Free Demo' : b.label;
+        const sub = tg ? b.label : demo ? 'Pehle dekh lo, phir kharido' : '';
+        return (
+          <a key={b.id} className={`jn ${tg ? 'jtg' : demo ? 'jdemo' : b.style}${sub ? '' : ' solo'}${still ? ' nofu' : ''}`} href={`/go/${encodeURIComponent(b.id)}`} rel="nofollow noopener" style={d(0.45 + i * 0.08)} aria-label={b.label}>
+            <b aria-hidden="true">{b.icon ? <Icon name={b.icon} /> : null}</b>
+            <span>{title}</span>
+            {sub && <em>{sub}</em>}
+          </a>
+        );
+      })}
     </div>
   );
 }
