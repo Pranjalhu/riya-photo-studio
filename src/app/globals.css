@@ -217,3 +217,5 @@ html.rp-nudge .rp>header,html.rp-nudge .rp>main{animation:rp-nudge 1.6s cubic-be
 /* hint sits in the page flow right under the buttons (never overlaps anything) */
 .rp .shint{position:relative;left:auto;bottom:auto;display:flex;width:max-content;margin:4px auto 18px;transform:translateY(8px)}
 .rp .shint.on{transform:none}
+/* scroll hint aligned to the left under the buttons */
+.rp .shint{margin:4px auto 18px 2px}
