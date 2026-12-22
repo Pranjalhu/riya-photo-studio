@@ -35,7 +35,7 @@ function Buttons({ list, still }: { list: Btn[]; still?: boolean }) {
   return (
     <div className="btns">
       {list.filter((b) => b.enabled).map((b, i) => (
-        <a key={b.id} className={`xb ${b.style}${still ? ' nofu' : ''}`} href={`/go/${encodeURIComponent(b.id)}`} rel="nofollow noopener" style={d(0.45 + i * 0.08)}>
+        <a key={b.id} className={`xb ${b.icon === 'fab fa-telegram' ? 'tg' : b.style}${still ? ' nofu' : ''}`} href={`/go/${encodeURIComponent(b.id)}`} rel="nofollow noopener" style={d(0.45 + i * 0.08)}>
           <span>{b.label}</span>
           {b.icon && <i><Icon name={b.icon} /></i>}
         </a>
@@ -192,7 +192,7 @@ export default function Page() {
         <>
           <div className="sbsp" aria-hidden="true" />
           <div className="sbar" id="sbar">
-            <a className="b1" href={`/go/${encodeURIComponent(buyBtn.id)}`} rel="nofollow noopener">{buyBtn.icon && <i><Icon name={buyBtn.icon} /></i>}<span>{buyBtn.label}</span></a>
+            <a className={`b1${buyBtn.icon === 'fab fa-telegram' ? ' tg' : ''}`} href={`/go/${encodeURIComponent(buyBtn.id)}`} rel="nofollow noopener">{buyBtn.icon && <i><Icon name={buyBtn.icon} /></i>}<span>{buyBtn.label}</span></a>
             {demoBtn && <a className="b2" href={`/go/${encodeURIComponent(demoBtn.id)}`} rel="nofollow noopener"><Icon name="fas fa-gift" /><span>Demo</span></a>}
           </div>
           <script dangerouslySetInnerHTML={{ __html: "(function(){var b=document.getElementById('sbar'),n=document.querySelector('nav[aria-label=Contact]');if(!b)return;if(!n||!('IntersectionObserver' in window)){b.classList.add('on');return}new IntersectionObserver(function(e){b.classList.toggle('on',!e[0].isIntersecting)}).observe(n)})()" }} />
