@@ -210,13 +210,6 @@ html.rp-nudge .rp>header,html.rp-nudge .rp>main{animation:rp-nudge 1.6s cubic-be
 .rp .jn.jc .jt span{font-size:20px;font-weight:600;line-height:1.15}
 .rp .jn.jc em{grid-column:auto;font-style:normal;font-size:12.5px;font-weight:500;opacity:.9;text-align:center;line-height:1.2;margin-top:2px}
 .rp .jn.jc em,.rp .jn.jc .jt{align-self:center}
-/* compact one-line scroll hint so it never covers the buttons */
-.rp .shint{flex-direction:row;gap:6px;bottom:calc(8px + env(safe-area-inset-bottom));padding:6px 8px 6px 14px;border-radius:30px;background:color-mix(in srgb,var(--bg) 88%,transparent);border:1px solid rgba(255,255,255,.25);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 18px rgba(0,0,0,.45)}
-.rp .shint span{padding:0;border:0;background:none;box-shadow:none;font-size:12.5px;-webkit-backdrop-filter:none;backdrop-filter:none}
-.rp .shint svg{width:20px;height:22px}
-/* hint sits in the page flow right under the buttons (never overlaps anything) */
-.rp .shint{position:relative;left:auto;bottom:auto;display:flex;width:max-content;margin:4px auto 18px;transform:translateY(8px)}
-.rp .shint.on{transform:none}
 /* offer pill as a badge sitting on the box border (option 2) */
 .rp .offer{margin-top:26px;overflow:visible}
 .rp .opill{top:-14px;border-radius:30px;padding:6px 18px;box-shadow:0 4px 14px rgba(255,90,140,.45);border:2px solid rgba(255,255,255,.35)}
