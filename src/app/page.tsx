@@ -34,7 +34,7 @@ const d = (n: number) => ({ '--d': `${n}s` }) as CSSProperties;
 function Buttons({ list, still }: { list: Btn[]; still?: boolean }) {
   return (
     <div className="btns">
-      {list.filter((b) => b.enabled).map((b, i) => (
+      {list.filter((b) => b.enabled && b.id !== 'albums').map((b, i) => (
         <a key={b.id} className={`xb ${b.style}${still ? ' nofu' : ''}`} href={`/go/${encodeURIComponent(b.id)}`} rel="nofollow noopener" style={d(0.45 + i * 0.08)}>
           <span>{b.label}</span>
           {b.icon && <i><Icon name={b.icon} /></i>}
@@ -78,10 +78,12 @@ export default function Page() {
           <div className="grain" aria-hidden="true" />
           <div className="sparks" aria-hidden="true">{SPARKS.map(([x, y, dl], i) => <i key={i} style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${dl}s` }} />)}</div>
           <div className="wrap">
-            <div className="brand fu">
+            <div className="brand bar fu">
               <Monogram s={s} />
-              <h1 aria-label={s.brand.name}>{s.brand.wordmark || s.brand.name}</h1>
-              {s.brand.tagline && <p>{s.brand.tagline}</p>}
+              <div className="bn">
+                <h1 aria-label={s.brand.name}>{s.brand.wordmark || s.brand.name}</h1>
+                {s.brand.tagline && <p>{s.brand.tagline}</p>}
+              </div>
             </div>
             {s.offer.enabled && s.offer.price && (
               <a className="offer fu" href="/go/buy" rel="nofollow noopener" style={d(0.08)} aria-label={`${s.offer.kicker} ${s.offer.price} ${s.offer.suffix}`}>
@@ -111,7 +113,12 @@ export default function Page() {
           </div>
         </header>
       )}
-      <main>
+      <a className="shint" id="shint" href="#albums" aria-label="Saare albums dekhein">
+        <span>Saare albums dekhein</span>
+        <svg width="30" height="34" viewBox="0 0 24 28" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path className="c1" d="M5 5l7 7 7-7" /><path className="c2" d="M5 14l7 7 7-7" /></svg>
+      </a>
+      <script dangerouslySetInnerHTML={{ __html: "(function(){var h=document.getElementById('shint'),d=document.documentElement;if(!h)return;var done=false;function hide(){if(done)return;done=true;h.classList.remove('on');d.classList.remove('rp-nudge')}window.addEventListener('scroll',function(){if(window.scrollY>40)hide()},{passive:true});setTimeout(function(){if(done||window.scrollY>40)return;h.classList.add('on');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('rp-nudge');setTimeout(function(){d.classList.remove('rp-nudge')},3300)}},3000)})()" }} />
+      <main id="albums">
         {s.collages.enabled && albums.length > 0 && (
           <section className="sec">
             <div className="row">

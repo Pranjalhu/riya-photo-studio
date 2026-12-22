@@ -149,3 +149,30 @@ svg.ic{width:1em;height:1em;display:inline-block;flex:none;vertical-align:-.125e
 @keyframes rp-pulse{0%,100%{opacity:1}50%{opacity:.75}}
 @media(max-width:360px){.rp .oprice b{font-size:70px}.rp .oprice em{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.rp .offer,.rp .opill{animation:none}}
+
+/* Header: glass bar, logo left, name right */
+.rp .top{padding-top:calc(12px + env(safe-area-inset-top))}
+.rp .brand.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 16px 7px 7px;border-radius:44px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.rp .brand.bar .mono{width:56px;height:56px;margin:0;flex:none;padding:2.5px}
+.rp .brand.bar .mono-in span{font-size:36px;padding:6px 4px 0 0}
+.rp .brand.bar .bn{text-align:right}
+.rp .brand.bar h1{font-size:25px;margin:0;letter-spacing:.2em;line-height:1}
+.rp .brand.bar p{font-size:9px;margin:5px 0 0;letter-spacing:.42em}
+/* Smaller offer box, moved up */
+.rp .offer{margin:14px auto 6px;padding:16px 14px 12px}
+.rp .okick{margin-top:6px;font-size:13px}
+.rp .oprice b{font-size:64px}
+.rp .oprice em{font-size:23px}
+.rp .otext{font-size:12.5px;margin-top:3px}
+.rp .stack{margin-top:10px}
+/* Scroll hint: double chevron after 3s + two gentle page nudges */
+.rp .shint{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--pe);transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:opacity .4s,transform .4s}
+.rp .shint.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.rp .shint span{color:#fff;font-size:14px;font-weight:600;padding:10px 18px;border-radius:30px;background:color-mix(in srgb,var(--bg) 85%,transparent);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.5);white-space:nowrap}
+.rp .shint svg{filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.rp .shint .c1{animation:rp-chev 1.2s ease-in-out infinite}
+.rp .shint .c2{animation:rp-chev 1.2s .2s ease-in-out infinite}
+@keyframes rp-chev{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(3px)}}
+html.rp-nudge .rp>header,html.rp-nudge .rp>main{animation:rp-nudge 1.6s cubic-bezier(.3,.7,.3,1) 2}
+@keyframes rp-nudge{0%,100%{transform:translateY(0)}35%{transform:translateY(-44px)}55%{transform:translateY(-36px)}}
+@media(max-width:360px){.rp .brand.bar h1{font-size:21px}.rp .oprice b{font-size:56px}}

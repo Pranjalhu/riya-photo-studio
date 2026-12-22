@@ -30,7 +30,6 @@ export const DEFAULTS: Settings = {
   buttons: [
     { id: 'buy', enabled: true, label: 'Telegram par kharidein', url: BOT, icon: 'fab fa-telegram', style: 'rose' },
     { id: 'demo', enabled: true, label: '🎁 Free Demos dekhein', url: DEMO, icon: 'fas fa-gift', style: 'lilac' },
-    { id: 'albums', enabled: true, label: '📸 Saare Albums dekhein', url: BOT, icon: 'fas fa-camera-retro', style: 'glass' },
   ],
   collages: {
     enabled: true,
