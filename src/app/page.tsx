@@ -39,17 +39,12 @@ function Buttons({ list, still }: { list: Btn[]; still?: boolean }) {
         const demo = !tg && b.id === 'demo';
         const title = tg ? 'Join Now' : demo ? 'Free Demo' : b.label;
         const sub = tg ? 'Telegram par kharidein' : demo ? 'Pehle dekh lo, phir kharido' : '';
-        return [(
+        return (
           <a key={b.id} className={`jn jc ${b.style}${still ? ' nofu' : ''}`} href={`/go/${encodeURIComponent(b.id)}`} rel="nofollow noopener" style={d(0.45 + i * 0.08)} aria-label={b.label}>
             <span className="jt">{tg ? <b aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 3.5 2.8 10.8c-1.2.5-1.2 1.2 0 1.6l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.6zM9.4 14.6l9-5.7c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2-1.6-4.6z" /></svg></b> : b.icon && <b aria-hidden="true"><Icon name={b.icon} /></b>}<span>{title}</span></span>
             {sub && <em>{sub}</em>}
           </a>
-        ), i === 0 && !still ? (
-          <a key="shint" className="shint" id="shint" href="#albums" aria-label="Saare albums dekhein">
-            <span>Saare albums dekhein</span>
-            <svg width="30" height="34" viewBox="0 0 24 28" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path className="c1" d="M5 5l7 7 7-7" /><path className="c2" d="M5 14l7 7 7-7" /></svg>
-          </a>
-        ) : null];
+        );
       })}
     </div>
   );
@@ -124,6 +119,10 @@ export default function Page() {
           </div>
         </header>
       )}
+      <a className="shint" id="shint" href="#albums" aria-label="Saare albums dekhein">
+        <span>Saare albums dekhein</span>
+        <svg width="30" height="34" viewBox="0 0 24 28" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path className="c1" d="M5 5l7 7 7-7" /><path className="c2" d="M5 14l7 7 7-7" /></svg>
+      </a>
       <script dangerouslySetInnerHTML={{ __html: "(function(){var h=document.getElementById('shint'),d=document.documentElement;if(!h)return;try{if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash)window.scrollTo(0,0)}catch(e){}var done=false;function hide(){if(done)return;done=true;h.classList.remove('on');d.classList.remove('rp-nudge')}window.addEventListener('scroll',function(){if(window.scrollY>40)hide()},{passive:true});setTimeout(function(){if(done||window.scrollY>40)return;h.classList.add('on');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('rp-nudge');setTimeout(function(){d.classList.remove('rp-nudge')},3300)}},3000)})()" }} />
       <main id="albums">
         {s.collages.enabled && albums.length > 0 && (
