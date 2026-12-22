@@ -149,3 +149,31 @@ svg.ic{width:1em;height:1em;display:inline-block;flex:none;vertical-align:-.125e
 @keyframes rp-pulse{0%,100%{opacity:1}50%{opacity:.75}}
 @media(max-width:360px){.rp .oprice b{font-size:70px}.rp .oprice em{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.rp .offer,.rp .opill{animation:none}}
+
+/* Ads-first above-the-fold: compact header so the buttons show on the first screen */
+.rp .top{padding-top:calc(14px + env(safe-area-inset-top))}
+.rp .brand{display:grid;grid-template-columns:auto auto;column-gap:14px;justify-content:center;align-items:center;text-align:left}
+.rp .brand .mono{width:62px;height:62px;margin:0;grid-row:1 / span 2}
+.rp .brand h1{align-self:end}
+.rp .brand p{align-self:start}
+.rp .brand .mono-in span{font-size:40px;padding:6px 4px 0 0}
+.rp .brand h1{font-size:28px;margin:0 0 3px;letter-spacing:.22em}
+.rp .brand p{font-size:9.5px;margin-left:0;letter-spacing:.4em}
+.rp .offer{margin:12px auto 14px;padding:16px 14px 12px}
+.rp .okick{margin-top:6px;font-size:13px}
+.rp .oprice b{font-size:68px}
+.rp .oprice em{font-size:24px}
+.rp .otext{font-size:12.5px;margin-top:4px}
+.rp nav .btns{gap:10px}
+.rp nav .xb{min-height:56px;font-size:18px}
+.rp .stack{margin-top:20px}
+/* Sticky buy bar (shows once the top buttons scroll away) */
+.rp .sbsp{height:86px}
+.rp .sbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:10px;max-width:480px;margin:0 auto;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--bg) 94%,transparent) 28%);transform:translateY(120%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.rp .sbar.on{transform:none}
+.rp .sbar a{display:flex;align-items:center;justify-content:center;gap:10px;height:58px;border-radius:18px;color:#fff;font-weight:700}
+.rp .sbar .b1{flex:1;position:relative;overflow:hidden;background:var(--grad);font-size:17px;box-shadow:0 10px 30px color-mix(in srgb,var(--ro) 45%,transparent);animation:rp-glow 3s ease-in-out infinite}
+.rp .sbar .b1:after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);animation:rp-shine 4.5s 1s infinite}
+.rp .sbar .b1 i{display:flex;font-size:20px}
+.rp .sbar .b2{flex:none;padding:0 18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);font-size:15px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+@media(max-width:360px){.rp .brand h1{font-size:24px}.rp .oprice b{font-size:58px}}

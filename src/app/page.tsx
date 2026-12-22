@@ -69,6 +69,8 @@ export default function Page() {
   } as CSSProperties;
   const f = s.footer;
   const [main, left, right] = photos;
+  const buyBtn = s.buttons.find((b) => b.enabled && b.id === 'buy') || s.buttons.find((b) => b.enabled);
+  const demoBtn = s.buttons.find((b) => b.enabled && b.id === 'demo' && b !== buyBtn);
 
   return (
     <div className="rp" style={vars}>
@@ -97,6 +99,7 @@ export default function Page() {
                 <span>{s.proof.rating && <b>★ {s.proof.rating}</b>}{s.proof.rating && s.proof.text && ' • '}{s.proof.text}</span>
               </div>
             )}
+            <nav aria-label="Contact"><Buttons list={s.buttons} /></nav>
             {main && (
               <div className={`stack n${photos.length}`} aria-label={s.top.label || 'Photos'}>
                 {left && <div className="c c1"><Photo src={left} alt={`${s.brand.name} photo 2`} sizes="(max-width:520px) 44vw, 200px" priority /></div>}
@@ -107,7 +110,6 @@ export default function Page() {
                 </div>
               </div>
             )}
-            <nav aria-label="Contact"><Buttons list={s.buttons} /></nav>
           </div>
         </header>
       )}
@@ -186,6 +188,16 @@ export default function Page() {
         <p>&copy; {new Date().getFullYear()} {s.brand.name}. All Rights Reserved.</p>
         {f.disclaimer && <p className="disc">{f.disclaimer}</p>}
       </footer>
+      {buyBtn && (
+        <>
+          <div className="sbsp" aria-hidden="true" />
+          <div className="sbar" id="sbar">
+            <a className="b1" href={`/go/${encodeURIComponent(buyBtn.id)}`} rel="nofollow noopener">{buyBtn.icon && <i><Icon name={buyBtn.icon} /></i>}<span>{buyBtn.label}</span></a>
+            {demoBtn && <a className="b2" href={`/go/${encodeURIComponent(demoBtn.id)}`} rel="nofollow noopener"><Icon name="fas fa-gift" /><span>Demo</span></a>}
+          </div>
+          <script dangerouslySetInnerHTML={{ __html: "(function(){var b=document.getElementById('sbar'),n=document.querySelector('nav[aria-label=Contact]');if(!b)return;if(!n||!('IntersectionObserver' in window)){b.classList.add('on');return}new IntersectionObserver(function(e){b.classList.toggle('on',!e[0].isIntersecting)}).observe(n)})()" }} />
+        </>
+      )}
       <script dangerouslySetInnerHTML={{ __html: BEACON }} />
     </div>
   );
