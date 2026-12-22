@@ -115,15 +115,19 @@ export default function Page() {
                 </div>
               </div>
             )}
-            <nav aria-label="Contact"><Buttons list={s.buttons} /></nav>
+            <nav aria-label="Contact">
+            <a className="shint" id="shint" href="#albums" aria-label="Neeche albums dekhein">
+              <svg viewBox="0 0 32 42" fill="none" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <defs><linearGradient id="shg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffe1d0" /><stop offset="1" stopColor="#ff7aa8" /></linearGradient></defs>
+                <path className="a1" stroke="url(#shg)" d="M7 6l9 9 9-9" /><path className="a2" stroke="url(#shg)" d="M7 16l9 9 9-9" /><path className="a3" stroke="url(#shg)" d="M7 26l9 9 9-9" />
+              </svg>
+            </a>
+              <Buttons list={s.buttons} />
+            </nav>
           </div>
         </header>
       )}
-      <a className="shint" id="shint" href="#albums" aria-label="Saare albums dekhein">
-        <span>Saare albums dekhein</span>
-        <svg width="30" height="34" viewBox="0 0 24 28" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path className="c1" d="M5 5l7 7 7-7" /><path className="c2" d="M5 14l7 7 7-7" /></svg>
-      </a>
-      <script dangerouslySetInnerHTML={{ __html: "(function(){var h=document.getElementById('shint'),d=document.documentElement;if(!h)return;try{if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash)window.scrollTo(0,0)}catch(e){}var done=false;function hide(){if(done)return;done=true;h.classList.remove('on');d.classList.remove('rp-nudge')}window.addEventListener('scroll',function(){if(window.scrollY>40)hide()},{passive:true});setTimeout(function(){if(done||window.scrollY>40)return;h.classList.add('on');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('rp-nudge');setTimeout(function(){d.classList.remove('rp-nudge')},3300)}},3000)})()" }} />
+      <script dangerouslySetInnerHTML={{ __html: "(function(){var h=document.getElementById('shint'),d=document.documentElement;if(!h)return;try{if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash)window.scrollTo(0,0)}catch(e){}var done=false;function hide(){if(done)return;done=true;h.classList.remove('on');d.classList.remove('rp-nudge')}window.addEventListener('scroll',function(){if(window.scrollY>40)hide()},{passive:true});setTimeout(function(){if(done||window.scrollY>40)return;h.classList.add('on');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('rp-nudge');setTimeout(function(){d.classList.remove('rp-nudge')},3300)}},1000)})()" }} />
       <main id="albums">
         {s.collages.enabled && albums.length > 0 && (
           <section className="sec">
