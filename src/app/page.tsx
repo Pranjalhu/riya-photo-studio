@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { PIXEL_SCRIPT } from '@/lib/pixel';
 import type { CSSProperties } from 'react';
 import { getSettings } from '@/lib/settings';
 import { safeUrl, safeColor } from '@/lib/safe';
@@ -195,7 +196,7 @@ export default function Page() {
         <p className="fname">{s.brand.name}</p>
         {(f.address || f.phone) && <p>{f.address}{f.address && f.phone && ' | '}{f.phone && <a href={`tel:${f.phone.replace(/[^+\d]/g, '')}`}>{f.phone}</a>}</p>}
         <div className="fl">
-          {f.privacy && <details><summary>Privacy Policy</summary><p>{f.privacy}</p></details>}
+          <details><summary>Privacy Policy</summary>{f.privacy && <p>{f.privacy}</p>}<p>Is website par Meta Pixel (Facebook) ka use hota hai, taaki hum apne ads ka asar maap sakein aur sahi logon ko ad dikha sakein. Ye aapke browser se page visit aur button click jaisi jaankari Meta ko bhejta hai. Meta ise apni Privacy Policy ke hisaab se use karta hai. Aap apni Facebook ad settings mein ad preferences badal sakte hain.</p></details>
           {f.terms && <details><summary>Terms of Service</summary><p>{f.terms}</p></details>}
           {f.refund && <details><summary>Refund Policy</summary><p>{f.refund}</p></details>}
           {safeUrl(f.supportUrl) !== '#' && <a href={safeUrl(f.supportUrl)} rel="nofollow noopener">Contact Support</a>}
@@ -204,6 +205,7 @@ export default function Page() {
         {f.disclaimer && <p className="disc">{f.disclaimer}</p>}
       </footer>
       <script dangerouslySetInnerHTML={{ __html: BEACON }} />
+      <script dangerouslySetInnerHTML={{ __html: PIXEL_SCRIPT }} />
     </div>
   );
 }
