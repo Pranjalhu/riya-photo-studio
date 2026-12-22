@@ -196,3 +196,17 @@ html.rp-nudge .rp>header,html.rp-nudge .rp>main{animation:rp-nudge 1.6s cubic-be
 .rp .jn.nofu{animation:none}
 .rp .btns{gap:14px}
 @media(prefers-reduced-motion:reduce){.rp .jn:after{animation:none;display:none}}
+
+/* Centered pill: white icon beside the text, site's original colours */
+.rp .jn.jc{display:flex;align-items:center;justify-content:center;gap:12px;min-height:62px;padding:0 24px}
+.rp .jn.jc b{width:auto;height:auto;background:none;box-shadow:none;color:#fff;font-size:24px;grid-row:auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.2))}
+.rp .jn.jc span{font-size:20px;font-weight:600;align-self:center;grid-row:auto}
+.rp .jn.jc.rose{background:var(--grad);box-shadow:0 0 0 1px rgba(255,255,255,.2) inset,0 12px 30px color-mix(in srgb,var(--ro) 45%,transparent)}
+.rp .jn.jc.lilac{background:linear-gradient(90deg,var(--li),var(--ro));box-shadow:0 12px 30px color-mix(in srgb,var(--li) 40%,transparent)}
+.rp .jn.jc.glass{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18)}
+
+.rp .jn.jc{flex-direction:column;gap:1px;min-height:66px;padding:8px 24px}
+.rp .jn.jc .jt{display:flex;align-items:center;justify-content:center;gap:11px}
+.rp .jn.jc .jt span{font-size:20px;font-weight:600;line-height:1.15}
+.rp .jn.jc em{grid-column:auto;font-style:normal;font-size:12.5px;font-weight:500;opacity:.9;text-align:center;line-height:1.2;margin-top:2px}
+.rp .jn.jc em,.rp .jn.jc .jt{align-self:center}
