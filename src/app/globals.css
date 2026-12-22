@@ -177,17 +177,3 @@ svg.ic{width:1em;height:1em;display:inline-block;flex:none;vertical-align:-.125e
 .rp .sbar .b1 i{display:flex;font-size:20px}
 .rp .sbar .b2{flex:none;padding:0 18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);font-size:15px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 @media(max-width:360px){.rp .brand h1{font-size:24px}.rp .oprice b{font-size:58px}}
-
-/* Official-look glossy Telegram button */
-.rp .xb.tg,.rp .sbar .b1.tg{background:linear-gradient(180deg,#5cc6f5 0%,#2aabee 45%,#1c93d2 100%);color:#fff;border:1px solid rgba(255,255,255,.35);text-shadow:0 1px 2px rgba(0,60,100,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -3px 8px rgba(0,70,120,.35),0 10px 28px rgba(42,171,238,.45),0 0 0 1px rgba(16,110,170,.5);animation:rp-fu .7s var(--d) both,rp-tgglow 3s 1.4s ease-in-out infinite}
-.rp .xb.tg:before,.rp .sbar .b1.tg:before{content:'';position:absolute;left:6px;right:6px;top:3px;height:46%;border-radius:16px 16px 40% 40%/16px 16px 14px 14px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.08));pointer-events:none}
-.rp .xb.tg:after,.rp .sbar .b1.tg:after{content:'';position:absolute;top:0;left:-60%;width:38%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:rp-shine 4s 1.2s infinite;pointer-events:none}
-.rp .xb.tg i{position:relative;z-index:1;border-radius:50%;font-size:22px;background:#fff;color:#2aabee;box-shadow:0 3px 10px rgba(0,60,100,.35),inset 0 -2px 4px rgba(42,171,238,.25)}
-.rp .xb.tg span,.rp .sbar .b1.tg span{position:relative;z-index:1;font-weight:700;letter-spacing:.2px}
-.rp .sbar .b1.tg i{position:relative;z-index:1;width:34px;height:34px;border-radius:50%;background:#fff;color:#2aabee;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 2px 8px rgba(0,60,100,.35)}
-@keyframes rp-tgglow{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -3px 8px rgba(0,70,120,.35),0 10px 28px rgba(42,171,238,.4),0 0 0 1px rgba(16,110,170,.5)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -3px 8px rgba(0,70,120,.35),0 14px 40px rgba(42,171,238,.7),0 0 0 1px rgba(16,110,170,.5)}}
-@media(prefers-reduced-motion:reduce){.rp .xb.tg,.rp .sbar .b1.tg{animation:none}.rp .xb.tg:after,.rp .sbar .b1.tg:after{animation:none;display:none}}
-.rp .sbar .b1{white-space:nowrap;justify-content:center;padding:0 14px;font-size:16.5px}
-.rp .sbar .b1 span{white-space:nowrap}
-.rp .sbar .b2{padding:0 14px}
-.rp .sbar .b1.tg i{flex:none;width:34px;height:34px}
