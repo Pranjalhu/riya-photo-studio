@@ -217,3 +217,10 @@ html.rp-nudge .rp>header,html.rp-nudge .rp>main{animation:rp-nudge 1.6s cubic-be
 .rp .opill{animation:rp-badge 1.6s ease-in-out infinite}
 @keyframes rp-badge{0%,100%{box-shadow:0 4px 14px rgba(255,90,140,.45)}50%{box-shadow:0 4px 22px rgba(255,90,140,.85)}}
 @media (prefers-reduced-motion:reduce){.rp .opill{animation:none}}
+/* keep the original look (pill, double arrow centred below it) but lift it above the
+   phone's bottom bar and make the arrows bigger/brighter so they are always visible */
+.rp .shint{bottom:calc(26px + env(safe-area-inset-bottom))}
+.rp .shint svg{width:34px;height:38px;color:#ffb38a;filter:drop-shadow(0 2px 6px rgba(0,0,0,.8))}
+@keyframes rp-chev2{0%,100%{opacity:.75;transform:translateY(0)}50%{opacity:1;transform:translateY(4px)}}
+.rp .shint .c1{animation:rp-chev2 1.2s ease-in-out infinite}
+.rp .shint .c2{animation:rp-chev2 1.2s .2s ease-in-out infinite}
