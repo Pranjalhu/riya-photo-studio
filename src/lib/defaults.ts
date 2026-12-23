@@ -26,6 +26,7 @@ export const DEFAULTS: Settings = {
     enabled: true,
     photos: [U('photo-1583939003579-730e3918a45a'), U('photo-1519741497674-611481863552', 500), U('photo-1511285560929-80b456fea0bc', 500)],
     label: '📸 Photo & Clip Albums',
+    slides: [],
   },
   buttons: [
     { id: 'buy', enabled: true, label: 'Telegram par kharidein', url: BOT, icon: 'fab fa-telegram', style: 'rose' },

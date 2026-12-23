@@ -145,6 +145,16 @@ export default function AdminApp() {
               ))}
               {s.top.photos.length < 3 && <div className="mt-3"><Btn small kind="sec" onClick={() => up((d) => { d.top.photos.push(''); })}>＋ Photo jodo</Btn></div>}
             </Card>
+            <Card title="Beech wali photo ka slider (ads ki photos)">
+              <Hint>Yahan ads ki photos daalo. Beech wali Photo 1 ke saath ye photos har 3.5 second mein badalti rahengi (WhatsApp story jaisa), teer aur chhoti gol photos se bhi badal sakte hain. Koi photo nahi daali to beech wali photo pehle jaisi normal rahegi.</Hint>
+              {s.top.slides.map((p, i) => (
+                <div key={i}>
+                  <ImageField label={`Slider photo ${i + 2}`} value={p} max={900} onChange={(v) => up((d) => { d.top.slides[i] = v; })} {...img} />
+                  <div className="flex gap-1.5 mt-1.5"><MoveDel onUp={() => up((d) => move(d.top.slides, i, -1))} onDown={() => up((d) => move(d.top.slides, i, 1))} onDel={() => up((d) => { d.top.slides.splice(i, 1); })} /></div>
+                </div>
+              ))}
+              {s.top.slides.length < 4 && <div className="mt-3"><Btn small kind="sec" onClick={() => up((d) => { d.top.slides.push(''); })}>＋ Slider photo jodo</Btn></div>}
+            </Card>
             <Card title="Google / WhatsApp share preview">
               <Text label="Page title" value={s.brand.pageTitle} onChange={(v) => up((d) => { d.brand.pageTitle = v; })} />
               <Text label="Description" area value={s.brand.metaDescription} onChange={(v) => up((d) => { d.brand.metaDescription = v; })} />

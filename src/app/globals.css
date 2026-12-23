@@ -248,3 +248,29 @@ html.rp-nudge .rp>header,html.rp-nudge .rp>main{animation:rp-nudge 1.6s cubic-be
 .rp nav .shint path.a3{animation:rp-fall 2s .6s ease-in-out infinite!important}
 .rp nav .shint{top:-40px}
 .rp nav .shint svg{width:28px;height:36px}
+/* === Front photo slider (only when extra slider photos are set in admin) === */
+.rp .c0.sld{overflow:hidden}
+.rp .c0.sld .sl{position:absolute;inset:0;transform:translateX(0);transition:transform .6s cubic-bezier(.65,0,.35,1)}
+.rp .c0.sld .sl.nx{transform:translateX(100%)}
+.rp .c0.sld .sl.pv{transform:translateX(-100%)}
+.rp .c0.sld .sl.nt{transition:none}
+.rp .c0.sld .sl img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.rp .c0.sld .sl.on img{animation:rp-kb 3.8s linear forwards}
+@keyframes rp-kb{from{transform:scale(1.02)}to{transform:scale(1.09)}}
+.rp .c0.sld .pbs{position:absolute;z-index:4;left:12px;right:12px;top:10px;display:flex;gap:5px;pointer-events:none}
+.rp .c0.sld .pbs i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.32);overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.rp .c0.sld .pbs b{display:block;height:100%;width:0;background:#fff;border-radius:3px}
+.rp .c0.sld .pbs i.full b{width:100%}
+.rp .c0.sld .pbs i.run b{animation:rp-pbar 3.5s linear forwards}
+@keyframes rp-pbar{from{width:0}to{width:100%}}
+.rp .c0.sld .cnt{position:absolute;z-index:4;right:10px;top:20px;font-size:11px;font-weight:600;line-height:1;color:#fff;background:rgba(0,0,0,.45);padding:4px 8px;border-radius:20px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.rp .c0.sld .ar{position:absolute;z-index:4;top:50%;width:30px;height:30px;margin-top:-15px;padding:0;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.rp .c0.sld .ar.l{left:8px}.rp .c0.sld .ar.r{right:8px}
+.rp .c0.sld .chip{z-index:4;bottom:26px}
+.rp .stack .sldt{position:absolute;z-index:5;left:50%;bottom:6px;transform:translateX(-50%);display:flex;gap:10px}
+.rp .stack .sldt button{width:36px;height:36px;padding:2px;border:0;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;transition:transform .3s;box-shadow:0 4px 12px rgba(0,0,0,.45)}
+.rp .stack .sldt button.on{background:conic-gradient(#ffd6c2,#ff7aa8,#b06bff,#ffd6c2);transform:scale(1.14);box-shadow:0 0 14px rgba(255,122,168,.65)}
+.rp .stack .sldt img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 18%;border:2px solid #1b0b14;display:block}
+.rp .stack.has-sld{margin-bottom:34px}
+@media (prefers-reduced-motion:reduce){.rp .c0.sld .sl{transition:none}}
+.rp .c0.sld .pbs i.run b{animation:rp-pbar 3.5s linear forwards!important}

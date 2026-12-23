@@ -62,7 +62,7 @@ export function normalize(input: unknown): Settings {
       enabled: bool(pr.enabled, true), rating: str(pr.rating, D.proof.rating, 8), text: str(pr.text, D.proof.text, 60),
       avatars: (Array.isArray(pr.avatars) ? pr.avatars : D.proof.avatars).slice(0, 5).map((p) => str(p, '', 1000)).filter(Boolean),
     },
-    top: { enabled: bool(tp.enabled, true), photos: (Array.isArray(tp.photos) ? tp.photos : D.top.photos).slice(0, 3).map((p) => str(p, '', 1000)).filter(Boolean), label: str(tp.label, D.top.label, 40) },
+    top: { enabled: bool(tp.enabled, true), photos: (Array.isArray(tp.photos) ? tp.photos : D.top.photos).slice(0, 3).map((p) => str(p, '', 1000)).filter(Boolean), label: str(tp.label, D.top.label, 40), slides: (Array.isArray(tp.slides) ? tp.slides : []).slice(0, 4).map((p) => str(p, '', 1000)).filter(Boolean) },
     buttons,
     collages: { enabled: bool(co.enabled, true), showStories: bool(co.showStories, false), title: str(co.title, D.collages.title, 60), titleEm: str(co.titleEm, D.collages.titleEm, 40), countLabel: str(co.countLabel, D.collages.countLabel, 30), linkLabel: ((l) => (!l.trim() || /^(view demo|buy on telegram)$/i.test(l.trim()) ? D.collages.linkLabel : l))(str(co.linkLabel, D.collages.linkLabel, 30)), items },
     offer: { enabled: bool(of.enabled, true), pill: str(of.pill, D.offer.pill, 30), kicker: str(of.kicker, D.offer.kicker, 40), price: str(of.price, D.offer.price, 12), suffix: str(of.suffix, D.offer.suffix, 30), text: str(of.text, D.offer.text, 160) },

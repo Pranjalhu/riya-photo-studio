@@ -6,7 +6,7 @@ export interface Settings {
   theme: { rose: string; peach: string; lilac: string; background: string; card: string; text: string; muted: string };
   brand: { name: string; wordmark: string; tagline: string; monogram: string; logo: string; pageTitle: string; metaDescription: string };
   proof: { enabled: boolean; rating: string; text: string; avatars: string[] };
-  top: { enabled: boolean; photos: string[]; label: string };
+  top: { enabled: boolean; photos: string[]; label: string; slides: string[] };
   buttons: Btn[];
   collages: { enabled: boolean; showStories: boolean; title: string; titleEm: string; countLabel: string; linkLabel: string; items: Album[] };
   offer: { enabled: boolean; pill: string; kicker: string; price: string; suffix: string; text: string };
