@@ -274,3 +274,18 @@ html.rp-nudge .rp>header,html.rp-nudge .rp>main{animation:rp-nudge 1.6s cubic-be
 .rp .stack.has-sld{margin-bottom:34px}
 @media (prefers-reduced-motion:reduce){.rp .c0.sld .sl{transition:none}}
 .rp .c0.sld .pbs i.run b{animation:rp-pbar 3.5s linear forwards!important}
+
+/* === Bigger front photos with slider (Sample 1): fills gap above Join Now, Join stays in place === */
+.rp .stack.has-sld{height:352px;margin-bottom:0px}
+.rp .stack.has-sld .c{top:16px;width:218px;height:294px;margin-left:-109px}
+.rp .stack.has-sld .c1{animation-name:rp-l2}.rp .stack.has-sld .c2{animation-name:rp-r2}
+@keyframes rp-l2{from{opacity:0;transform:translateX(0) rotate(0) scale(.8)}to{opacity:.9;transform:translateX(-82px) rotate(-12deg) scale(.86)}}
+@keyframes rp-r2{from{opacity:0;transform:translateX(0) rotate(0) scale(.8)}to{opacity:.9;transform:translateX(82px) rotate(12deg) scale(.86)}}
+.rp .stack.has-sld .c0{top:6px;width:232px;height:312px;margin-left:-116px}
+.rp .stack.has-sld .sldt{bottom:40px}
+.rp .stack.has-sld .c0.sld .chip{bottom:44px}
+.rp nav{z-index:6}
+.rp:has(.stack.has-sld) nav .shint{top:-42px}
+.rp .stack.has-sld .c0.sld .chip{left:50%;right:auto;transform:translateX(-50%)}
+@media(max-width:360px){.rp .stack.has-sld{height:320px;margin-bottom:0}.rp .stack.has-sld .c{top:16px;width:194px;height:262px;margin-left:-97px}.rp .stack.has-sld .c0{top:6px;width:206px;height:278px;margin-left:-103px}.rp .stack.has-sld .sldt{bottom:36px}}
+@media(prefers-reduced-motion:reduce){.rp .stack.has-sld .c1{transform:translateX(-82px) rotate(-12deg) scale(.86)}.rp .stack.has-sld .c2{transform:translateX(82px) rotate(12deg) scale(.86)}}
