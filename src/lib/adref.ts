@@ -89,7 +89,8 @@ export async function sendPurchase(p: PurchaseIn, ref: AdRef): Promise<{ ok: boo
   const event = {
     event_name: 'Purchase',
     event_time: Math.floor(Date.now() / 1000),
-    event_id: `order_${p.order_id}`,
+    // order number is hashed so no plan code / order format reaches Meta (still unique per order)
+    event_id: 'o_' + crypto.createHash('sha256').update(`riya:${p.order_id}`).digest('hex').slice(0, 32),
     action_source: 'website',
     event_source_url: ref.url || process.env.SITE_URL || undefined,
     user_data,
@@ -108,6 +109,6 @@ export async function sendPurchase(p: PurchaseIn, ref: AdRef): Promise<{ ok: boo
     status = 599; body = String((e as Error)?.message || e).slice(0, 200);
   }
   const ok = status >= 200 && status < 300;
-  logLine({ order: p.order_id, value: p.value, ok, status, fbc: !!ref.fbc, fbp: !!ref.fbp, resp: ok ? body : body.replace(token, '***') });
+  logLine({ order: crypto.createHash('sha256').update(`riya:${p.order_id}`).digest('hex').slice(0, 12), value: p.value, ok, status, fbc: !!ref.fbc, fbp: !!ref.fbp, resp: ok ? body : body.replace(token, '***') });
   return { ok, status, body };
 }
