@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { getSettings } from '@/lib/settings';
 import { safeUrl } from '@/lib/safe';
+import { withRef } from '@/lib/tg';
 import { ipOf, isBot, limiter } from '@/lib/http';
 import { recordClick } from '@/lib/stats';
 import { liveClick } from '@/lib/live';
@@ -16,5 +17,5 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
   const url = b ? safeUrl(b.url) : '#';
   if (!b || url === '#') return new NextResponse(null, { status: 302, headers: { ...H, Location: '/' } });
   if (!isBot(req) && !limited(ipOf(req))) { recordClick(b.id); liveClick(b.id); }
-  return new NextResponse(null, { status: 302, headers: { ...H, Location: url } });
+  return new NextResponse(null, { status: 302, headers: { ...H, Location: withRef(url, req.nextUrl.searchParams.get('r')) } });
 }
