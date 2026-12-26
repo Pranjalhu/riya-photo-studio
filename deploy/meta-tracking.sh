@@ -90,6 +90,8 @@ echo ""
 echo "5) Bot update + restart (5-10 second)..."
 ( cd "$BOT_DIR" && git -c credential.helper= pull )
 $SUDO systemctl restart master-admin-bot
+# payment confirmations run in a separate service that loads the bot code too
+$SUDO systemctl restart payment-webhook 2>/dev/null || true
 sleep 8
 $SUDO systemctl is-active --quiet master-admin-bot && echo "   ✅ Bot chal raha hai." || { echo "   ❌ Bot start nahi hua! Ye chalao: sudo journalctl -u master-admin-bot -n 50"; exit 1; }
 
