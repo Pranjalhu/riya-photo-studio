@@ -5,13 +5,14 @@ import {
   api, Btn, Card, Color, Hint, IconPick, ImageField, LoginError, MoveDel, Select, Text, Toggle, UrlField, GOOD_LINK, move,
 } from './ui';
 import { LiveTab, StatsTab } from './Dashboards';
+import { SalesTab } from './SalesTab';
 
-type Tab = 'live' | 'stats' | 'buttons' | 'top' | 'albums' | 'text' | 'services' | 'footer' | 'theme' | 'password';
+type Tab = 'live' | 'sales' | 'stats' | 'buttons' | 'top' | 'albums' | 'text' | 'services' | 'footer' | 'theme' | 'password';
 const TABS: [Tab, string][] = [
-  ['live', '● Live'], ['stats', '📊 Stats'], ['buttons', '👆 Buttons'], ['top', '🖼 Logo & Photos'], ['albums', '📁 Albums'],
+  ['live', '● Live'], ['sales', '💰 Sales'], ['stats', '📊 Stats'], ['buttons', '👆 Buttons'], ['top', '🖼 Logo & Photos'], ['albums', '📁 Albums'],
   ['text', '✏️ Text'], ['services', '💼 Services'], ['footer', '📄 Footer'], ['theme', '🎨 Rang'], ['password', '🔒 Password'],
 ];
-const NO_SAVE: Tab[] = ['live', 'stats', 'password'];
+const NO_SAVE: Tab[] = ['live', 'sales', 'stats', 'password'];
 const rid = () => Math.random().toString(36).slice(2, 8);
 
 export default function AdminApp() {
@@ -80,6 +81,7 @@ export default function AdminApp() {
 
       <main className="max-w-[760px] mx-auto p-3.5">
         {tab === 'live' && <LiveTab s={s} onLogin={toLogin} />}
+        {tab === 'sales' && <SalesTab onLogin={toLogin} />}
         {tab === 'stats' && <StatsTab s={s} onLogin={toLogin} toast={toast} />}
 
         {tab === 'buttons' && (
