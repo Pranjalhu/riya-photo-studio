@@ -7,6 +7,6 @@ export const dynamic = 'force-dynamic';
 export async function POST(req: NextRequest) {
   const deny = await adminGuard(req); if (deny) return deny;
   const s = resetSettings();
-  revalidatePath('/');
+  revalidatePath('/', 'layout');
   return json(s);
 }

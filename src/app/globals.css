@@ -289,3 +289,24 @@ html.rp-nudge .rp>header,html.rp-nudge .rp>main{animation:rp-nudge 1.6s cubic-be
 .rp .stack.has-sld .c0.sld .chip{left:50%;right:auto;transform:translateX(-50%)}
 @media(max-width:360px){.rp .stack.has-sld{height:320px;margin-bottom:0}.rp .stack.has-sld .c{top:16px;width:194px;height:262px;margin-left:-97px}.rp .stack.has-sld .c0{top:6px;width:206px;height:278px;margin-left:-103px}.rp .stack.has-sld .sldt{bottom:36px}}
 @media(prefers-reduced-motion:reduce){.rp .stack.has-sld .c1{transform:translateX(-82px) rotate(-12deg) scale(.86)}.rp .stack.has-sld .c2{transform:translateX(82px) rotate(12deg) scale(.86)}}
+
+/* Policy pages (privacy, terms, refund, contact, about, disclaimer) */
+.rp .lgh{position:sticky;top:0;z-index:5;padding:12px 16px;background:rgba(13,10,16,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.rp .lgb{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto;color:#fff;text-decoration:none;font-family:var(--serif);font-weight:700;font-size:18px}
+.rp .lgm{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--grad2);font-family:var(--f-script),var(--serif);font-size:20px;font-weight:400}
+.rp .lg{max-width:760px;margin:0 auto;padding:26px 18px 34px;color:var(--mu);font-size:15px;line-height:1.7}
+.rp .lg h1{font-family:var(--serif);font-weight:700;color:#fff;font-size:30px;line-height:1.2;margin:0 0 4px}
+.rp .lg h2{font-family:var(--serif);color:#fff;font-size:20px;margin:26px 0 8px}
+.rp .lg p{margin:0 0 12px}
+.rp .lg ul,.rp .lg ol{margin:0 0 14px;padding-left:22px}
+.rp .lg ul{list-style:disc}.rp .lg ol{list-style:decimal}
+.rp .lg li{margin:0 0 6px}
+.rp .lg b{color:#fff;font-weight:600}
+.rp .lg a{color:color-mix(in srgb,var(--ro) 60%,#fff);text-decoration:underline;text-underline-offset:3px;word-break:break-word}
+.rp .lgu{font-size:12.5px;color:#a38e98}
+.rp .lgs{margin:14px 0 18px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:14px}
+.rp .lgback{margin-top:28px}
+.rp .lgcta{margin-top:20px}.rp .lg .lgcta a{text-decoration:none;color:#fff;max-width:360px;margin:0 auto}
+.rp .fl.lgl{gap:8px 18px}
+.rp .fl a[aria-current="page"]{color:var(--pe)}
+.rp .lg .lgcta .jn{display:flex;justify-content:center;align-items:center;text-align:center;min-height:58px;padding:12px 20px;border-radius:40px;background:var(--grad);font-weight:600;font-size:17px}

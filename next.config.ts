@@ -23,6 +23,16 @@ const config: NextConfig = {
   reactStrictMode: true,
   compress: true,
   images: { unoptimized: true },
+  // Short / common policy addresses lead to the real pages
+  async redirects() {
+    const r = (from: string, to: string) => ({ source: from, destination: to, permanent: true });
+    return [
+      r('/privacy', '/privacy-policy'), r('/privacy_policy', '/privacy-policy'), r('/privacypolicy', '/privacy-policy'),
+      r('/terms', '/terms-and-conditions'), r('/terms-of-service', '/terms-and-conditions'), r('/tos', '/terms-and-conditions'),
+      r('/refund', '/refund-policy'), r('/refunds', '/refund-policy'), r('/cancellation-policy', '/refund-policy'), r('/return-policy', '/refund-policy'),
+      r('/contact', '/contact-us'), r('/about', '/about-us'),
+    ];
+  },
   async headers() {
     return [
       {

@@ -70,7 +70,7 @@ export function normalize(input: unknown): Settings {
     services: { enabled: bool(sv.enabled, true), title: str(sv.title, D.services.title, 80), subtitle: str(sv.subtitle, D.services.subtitle, 200), items: services },
     bottomCta: { enabled: bool(bc.enabled, true), title: str(bc.title, D.bottomCta.title, 120), text: str(bc.text, D.bottomCta.text, 300) },
     footer: {
-      address: str(ft.address, D.footer.address, 200), phone: str(ft.phone, D.footer.phone, 30), privacy: str(ft.privacy, D.footer.privacy, 2000),
+      address: str(ft.address, D.footer.address, 200), phone: str(ft.phone, D.footer.phone, 30), email: /^[^\s@<>"']{1,64}@[^\s@<>"']{1,190}\.[a-z]{2,24}$/i.test(str(ft.email, '', 254).trim()) ? str(ft.email, '', 254).trim() : '', privacy: str(ft.privacy, D.footer.privacy, 2000),
       terms: str(ft.terms, D.footer.terms, 2000), refund: str(ft.refund, D.footer.refund, 2000), supportUrl: str(ft.supportUrl, '', 1000).trim() || D.footer.supportUrl, disclaimer: str(ft.disclaimer, D.footer.disclaimer, 400),
     },
   };

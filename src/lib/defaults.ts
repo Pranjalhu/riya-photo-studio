@@ -75,6 +75,7 @@ export const DEFAULTS: Settings = {
   footer: {
     address: '',
     phone: '',
+    email: '',
     privacy: 'Hum aapka Telegram username sirf album dene aur support ke liye use karte hain. Aapka data kisi ko bechte ya share nahi karte.',
     terms: 'Album kharidne par aap uske photos aur clips apni reels aur social media posts mein use kar sakte hain. Clips ko dobara bechna ya unka album bana kar aage bechna allowed nahi hai.',
     refund: 'Ye digital product hai, isliye album milne ke baad refund nahi hota. Agar payment ke baad album nahi mila, to Telegram par support ko message karein: hum album bhej denge ya poora refund karenge.',

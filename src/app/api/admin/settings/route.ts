@@ -17,6 +17,6 @@ export async function PUT(req: NextRequest) {
   try { body = JSON.parse(text); } catch { return json({ error: 'invalid' }, 400); }
   if (!body || typeof body !== 'object' || !Array.isArray((body as { buttons?: unknown }).buttons)) return json({ error: 'invalid' }, 400);
   const saved = saveSettings(body);
-  revalidatePath('/'); // public page rebuilt with new content
+  revalidatePath('/', 'layout'); // public page rebuilt with new content
   return json(saved);
 }
