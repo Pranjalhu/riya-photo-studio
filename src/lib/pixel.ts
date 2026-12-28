@@ -12,7 +12,13 @@ var n=window.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue
 if(!window._fbq)window._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
 function load(){var t=document.createElement('script');t.async=!0;t.src='https://connect.facebook.net/en_US/fbevents.js';document.head.appendChild(t)}
 fbq('init','${META_PIXEL_ID}');fbq('track','PageView');
-if(document.readyState==='complete')setTimeout(load,0);else window.addEventListener('load',function(){setTimeout(load,0)});
+// Meta's script is heavy (~200 KB): load it only after the page has shown and the phone is free, so the page opens fast.
+// Events tracked before that wait in the queue above and are sent as soon as it loads.
+var ld=false;function now(){if(ld)return;ld=true;load()}
+function later(){if(ld)return;var ric=window.requestIdleCallback;if(ric)ric(now,{timeout:2500});else setTimeout(now,1200)}
+// First touch = the visitor is about to tap something: start loading right away so the Lead is not lost.
+try{window.addEventListener('touchstart',now,{passive:true,once:true});window.addEventListener('mousedown',now,{once:true})}catch(e){}
+if(document.readyState==='complete')setTimeout(later,600);else window.addEventListener('load',function(){setTimeout(later,600)});
 // Purchase tracking: one ref code per visit; the ad-click ids are saved on our server under it,
 // and the code is added to the Telegram start link so the bot can report the sale back.
 function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){}return null}
@@ -46,7 +52,7 @@ document.addEventListener('click',function(e){
   if(ss('rp_lead')!=='1'){ss('rp_lead','1');fbq('track','Lead',{content_name:kind})}
   saveRef();
   href=href.split('?')[0]+'?r='+ref;
-  var tg=a.getAttribute('data-tg'),wait=(window.fbq&&window.fbq.callMethod)?200:0;
+  now();var tg=a.getAttribute('data-tg'),wait=(window.fbq&&window.fbq.callMethod)?200:600;
   if(tg&&(isAndroid||isIOS)){e.preventDefault();setTimeout(function(){openTg(tg,href)},wait);return}
   e.preventDefault();setTimeout(function(){location.href=href},wait?250:0)
 },true);

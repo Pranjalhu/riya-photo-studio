@@ -113,13 +113,13 @@ export default function Page() {
             )}
             {main && (
               <div className={`stack n${photos.length}${slides.length > 1 ? ' has-sld' : ''}`} aria-label={s.top.label || 'Photos'}>
-                {left && <div className="c c1"><Photo src={left} alt={`${s.brand.name} photo 2`} sizes="(max-width:520px) 44vw, 200px" priority /></div>}
-                {right && <div className="c c2"><Photo src={right} alt={`${s.brand.name} photo 3`} sizes="(max-width:520px) 44vw, 200px" priority /></div>}
+                {left && <div className="c c1"><Photo src={left} alt={`${s.brand.name} photo 2`} sizes="140px" eager /></div>}
+                {right && <div className="c c2"><Photo src={right} alt={`${s.brand.name} photo 3`} sizes="140px" eager /></div>}
                 {slides.length > 1 ? (
                   <div className="c c0 sld" id="sld" aria-roledescription="carousel" aria-label="Photos">
                     {slides.map((p, k) => (
                       <div key={k} className={`sl${k === 0 ? ' on' : ' nx'}`} aria-hidden={k !== 0}>
-                        <Photo src={p} alt={`${s.brand.name} photo ${k + 1}`} sizes="(max-width:520px) 56vw, 220px" w={720} priority={k === 0} eager={k > 0} />
+                        <Photo src={p} alt={`${s.brand.name} photo ${k + 1}`} sizes="160px" w={480} priority={k === 0} />
                       </div>
                     ))}
                     <div className="pbs" aria-hidden="true">{slides.map((_, k) => <i key={k} className={k === 0 ? 'run' : ''}><b /></i>)}</div>
@@ -130,13 +130,13 @@ export default function Page() {
                   </div>
                 ) : (
                   <div className="c c0">
-                    <Photo src={main} alt={`${s.brand.name} photo 1`} sizes="(max-width:520px) 56vw, 220px" w={720} priority />
+                    <Photo src={main} alt={`${s.brand.name} photo 1`} sizes="160px" w={480} priority />
                     {s.top.label && <span className="chip">{s.top.label}</span>}
                   </div>
                 )}
                 {slides.length > 1 && (
                   <div className="sldt" id="sldt">
-                    {slides.map((p, k) => <button type="button" key={k} className={k === 0 ? 'on' : ''} aria-label={`Photo ${k + 1} dekhein`}><img src={smallUrl(p)} alt="" decoding="async" /></button>)}
+                    {slides.map((p, k) => <button type="button" key={k} className={k === 0 ? 'on' : ''} aria-label={`Photo ${k + 1} dekhein`}><img src={smallUrl(p)} alt="" loading="lazy" decoding="async" /></button>)}
                   </div>
                 )}
               </div>

@@ -48,5 +48,6 @@ pm2 startup systemd -u "${SUDO_USER:-root}" --hp "$(eval echo ~${SUDO_USER:-root
 
 certbot --nginx -d "$DOMAIN" -d "www.$DOMAIN" --non-interactive --agree-tos --register-unsafely-without-email --redirect || \
   echo ">>> SSL abhi nahi laga — domain ka A record is VPS ki IP par hona chahiye. Baad me: sudo certbot --nginx -d $DOMAIN -d www.$DOMAIN"
+[ -d /etc/letsencrypt/live/"$DOMAIN" ] && bash deploy/speedup-nginx.sh || true
 
 echo ">>> Done:  https://$DOMAIN    Admin: https://$DOMAIN/admin"
