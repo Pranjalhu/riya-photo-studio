@@ -4,6 +4,9 @@ export const SLIDER_SCRIPT = `(function(){
 var r=document.getElementById('sld');if(!r)return;
 var sl=r.querySelectorAll('.sl'),pb=r.querySelectorAll('.pbs i'),th=document.querySelectorAll('#sldt button'),cn=document.getElementById('sldn');
 var n=sl.length,i=0,T=3500,tm=null;
+// Later slides load only after the page has opened (keeps the first view fast), well before they are shown
+function warm(){var im=r.querySelectorAll('.sl img');for(var q=0;q<im.length;q++)if(im[q].loading==='lazy')im[q].loading='eager'}
+if(document.readyState==='complete')setTimeout(warm,300);else window.addEventListener('load',function(){setTimeout(warm,300)});
 function bars(){for(var j=0;j<n;j++){pb[j].className=j<i?'full':'';th[j]&&(th[j].className=j===i?'on':'')}
   void pb[i].offsetWidth;pb[i].className='run';if(cn)cn.textContent=i+1}
 function go(k,dir){k=(k+n)%n;if(k===i)return;var o=sl[i],nw=sl[k];

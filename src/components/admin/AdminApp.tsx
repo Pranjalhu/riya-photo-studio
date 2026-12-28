@@ -155,7 +155,7 @@ export default function AdminApp() {
                   <div className="flex gap-1.5 mt-1.5"><MoveDel onUp={() => up((d) => move(d.top.slides, i, -1))} onDown={() => up((d) => move(d.top.slides, i, 1))} onDel={() => up((d) => { d.top.slides.splice(i, 1); })} /></div>
                 </div>
               ))}
-              {s.top.slides.length < 4 && <div className="mt-3"><Btn small kind="sec" onClick={() => up((d) => { d.top.slides.push(''); })}>＋ Slider photo jodo</Btn></div>}
+              {s.top.slides.length < 8 && <div className="mt-3"><Btn small kind="sec" onClick={() => up((d) => { d.top.slides.push(''); })}>＋ Slider photo jodo</Btn></div>}
             </Card>
             <Card title="Google / WhatsApp share preview">
               <Text label="Page title" value={s.brand.pageTitle} onChange={(v) => up((d) => { d.brand.pageTitle = v; })} />

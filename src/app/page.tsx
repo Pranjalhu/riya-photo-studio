@@ -80,7 +80,7 @@ export default function Page() {
   } as CSSProperties;
   const f = s.footer;
   const [main, left, right] = photos;
-  const slides = main ? [main, ...s.top.slides].slice(0, 5) : [];
+  const slides = main ? [main, ...s.top.slides].slice(0, 9) : [];
 
   return (
     <div className="rp" style={vars}>
